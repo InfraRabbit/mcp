@@ -2,6 +2,8 @@
 
 <img src="logo-400.png" alt="InfraRabbit logo" width="96" height="96">
 
+[![InfraRabbit MCP connector](https://glama.ai/mcp/connectors/com.infrarabbit/data/badges/score.svg)](https://glama.ai/mcp/connectors/com.infrarabbit/data)
+
 A free, read-only [Model Context Protocol](https://modelcontextprotocol.io) server for [InfraRabbit](https://infrarabbit.com): published list prices of compute (GPU hours, VPS plans, LLM tokens), archived daily, with history and price indices. It lets an assistant answer "what does X cost today, and when did it change" from sourced, dated data instead of from memory.
 
 - Endpoint: `https://infrarabbit.com/mcp` (remote, streamable HTTP)
@@ -13,12 +15,15 @@ A free, read-only [Model Context Protocol](https://modelcontextprotocol.io) serv
 
 | Tool | What it does |
 |---|---|
+| `best_price` | One short answer to "what does X cost right now?" for a VPS plan, GPU or model named in words. Call it first. |
 | `search_skus` | Find VPS plans, GPU instances or LLM models by name/id, category and provider. |
 | `get_price` | Current list price of one SKU with secondary prices, USD/EUR, spec, source URL, `verified_at` and a stale flag. |
 | `get_history` | Price change points of a SKU over the last N days. |
 | `list_changes` | Dated price changes, new SKUs, delistings and spec changes, newest first. |
 | `changes_since` | Everything recorded since a date, for a model whose knowledge ends at a cutoff. |
 | `what_changed_since` | Same idea, grouped: new models and plans, price changes, retirements. |
+| `black_friday_deals` | Black Friday 2026 VPS deals of tracked providers, with the stated price and term. |
+| `check_deal` | Check one VPS deal (offer URL, or provider + plan + price) against the plan's list price history. |
 | `get_uptime` | Uptime and latency of about 24 public AI API hosts, measured by InfraRabbit every 5 minutes, with incidents per host. |
 | `cheapest_for_spec` | Cheapest active SKUs meeting a minimum spec, ranked by list price only. |
 | `vps_plans` | VPS plans as on the site and in `GET /v1/vps/plans`, same function. |
@@ -27,7 +32,7 @@ A free, read-only [Model Context Protocol](https://modelcontextprotocol.io) serv
 | `get_index` | A named daily index series with its latest value and constituents. |
 | `alert_me` | Returns the URL where a person can subscribe to a free daily change email for a SKU, provider, category, index or new models. Sends nothing itself. |
 
-The list above comes from `tools/list` on the live server; that is the source of truth.
+The list above is the 16 tools `tools/list` returned on the live server on 3 Dec 2026; `tools/list` is the source of truth.
 
 ## Connect
 
